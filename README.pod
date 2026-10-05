@@ -8,9 +8,7 @@ Package::Stash::XS - Faster and more correct implementation of the Package::Stas
 
 =head1 VERSION
 
-version 0.31
-
-This is a trial release!
+version 0.32
 
 I use a linearly-increasing version numbering scheme. No meaning should be
 presumed or inferred from the version being less than 1.0.
