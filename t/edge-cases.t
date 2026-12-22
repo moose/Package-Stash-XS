@@ -107,6 +107,12 @@ SKIP: {
     ok(HasISA->isa('HasISA::Super'));
     my $stash = Package::Stash->new('HasISA');
     is_deeply([$stash->list_all_symbols('SCALAR')], []);
+    # perl 5.8 caches isa lookups in a stash entry, which isn't a real symbol
+    is_deeply(
+        [grep { $_ eq '::ISA::CACHE::' } $stash->list_all_symbols],
+        [],
+        "the isa cache isn't listed as a symbol"
+    );
 }
 
 done_testing;
