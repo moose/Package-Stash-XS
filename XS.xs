@@ -835,7 +835,7 @@ list_all_symbols(self, vartype=VAR_NONE)
             char *pv;
             STRLEN len;
             pv = HePV(entry, len);
-            if (strnEQ(entry, "::ISA::CACHE::", len)) {
+            if (strnEQ(pv, "::ISA::CACHE::", len)) {
                 continue;
             }
 #endif
